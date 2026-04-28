@@ -1,0 +1,145 @@
+Estudo de Caso A1 — O Problema da Entrega Inteligente
+
+Aluno: Leonardo Freitas Pinto
+Disciplina: Estruturas de Dados e Análise de Algoritmos
+
+Questão 1
+a) Classificação
+
+O problema da FastBite é NP-Difícil (e pode ser considerado NP-Completo na versão de decisão).
+
+Isso porque:
+
+Ele é parecido com o problema do TSP e VRP, que são NP-Difíceis.
+Não existe algoritmo conhecido que resolva rápido (tempo polinomial).
+Mas é possível verificar uma solução rapidamente.
+b) Redução ao TSP
+
+Dá pra transformar o problema em TSP assim:
+
+Considera só 1 entregador
+Cada restaurante e cliente vira um ponto
+O objetivo vira encontrar o menor caminho passando por todos
+
+Isso é basicamente o TSP.
+
+c) Força bruta
+
+Com:
+
+8 pedidos
+3 entregadores
+
+Distribuições:
+
+3
+8
+=6561
+
+Rotas (até 3 pedidos por entregador):
+
+3!=6
+
+Total:
+
+6561×216≈1,4milh
+a
+~
+o
+
+Isso cresce muito rápido → inviável em produção.
+
+Complexidade: fatorial (O(n!))
+
+Questão 2
+a) Como funciona o guloso
+Para cada pedido:
+escolhe o entregador mais próximo
+Repete até acabar os pedidos
+Depois define rota:
+sempre vai para o ponto mais próximo
+b) Por que é guloso?
+
+Porque ele sempre escolhe a melhor opção naquele momento (local), sem pensar no futuro.
+
+c) Contraexemplo
+
+Um pedido urgente pode não ser o mais próximo.
+
+O algoritmo pode:
+
+pegar um pedido fácil primeiro
+deixar o urgente para depois
+
+Resultado:
+
+atraso → solução pior
+d) Complexidade
+
+Para cada pedido (n), olha todos entregadores (m):
+
+O(n×m)
+
+É rápido → bom para tempo real.
+
+Questão 3
+a) Programação Dinâmica
+
+Funciona para um entregador com k pedidos (igual TSP).
+
+Complexidade:
+
+O(k
+2
+×2
+k
+)
+Funciona bem para poucos pedidos (até uns 10)
+Depois fica muito pesado
+b) Divisão e Conquista
+
+Ideia:
+
+dividir a cidade em regiões
+resolver cada parte separadamente
+
+Problema:
+
+pedidos perto da borda podem ser mal distribuídos
+Questão 4
+Critério	Greedy	PD	Divisão
+Qualidade	Média	Alta	Boa
+Tempo	Baixo	Alto	Médio
+Espaço	Baixo	Alto	Médio
+Tempo real	Sim	Difícil	Sim
+Escala	Boa	Ruim	Boa
+Flexibilidade	Alta	Baixa	Média
+
+Resumo:
+Greedy é o mais usado porque é rápido e funciona bem na prática.
+
+Questão 5
+a) Heurística
+
+É uma solução rápida que não garante ser perfeita, mas funciona bem.
+
+Usamos porque:
+
+problema é muito grande
+precisa de resposta rápida
+b) Solução real
+Divide a cidade por regiões
+Usa greedy para começar
+Faz pequenos ajustes (trocar pedidos)
+Para quando atingir o tempo limite
+c) Quando usar solução ótima?
+
+Quando o problema é pequeno.
+
+Exemplo:
+
+poucas entregas
+planejamento antes (não em tempo real)
+Questão 6
+
+Em sistemas grandes, a melhor solução nem sempre é a perfeita, e sim a que chega rápido. Como o problema cresce muito (NP-Difícil), tentar achar a solução ótima demora demais. Por isso, é melhor usar soluções aproximadas (heurísticas) que são rápidas e funcionam bem na prática. Em empresas reais, tempo de resposta é mais importante que perfeição.
